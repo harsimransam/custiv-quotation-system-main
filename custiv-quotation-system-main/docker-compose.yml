@@ -1,0 +1,66 @@
+version: '3.8'
+
+services:
+  # MongoDB Database
+  mongodb:
+    image: mongo:7
+    container_name: custiv-mongodb
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: custiv123
+      MONGO_INITDB_DATABASE: custiv-quotation
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - custiv-network
+
+  # Backend API
+  backend:
+    build: 
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: custiv-backend
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      MONGODB_URI: mongodb://admin:custiv123@mongodb:27017/custiv-quotation?authSource=admin
+      CORS_ORIGIN: http://localhost:3001
+      CURRENCY_API_KEY: 3c9fae74d8afec2acae3dff8
+    ports:
+      - "3000:3000"
+    depends_on:
+      - mongodb
+    networks:
+      - custiv-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Frontend React App
+  frontend:
+    build: 
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: custiv-frontend
+    restart: unless-stopped
+    environment:
+      VITE_API_URL: http://localhost:3000/api
+    ports:
+      - "3001:80"
+    depends_on:
+      - backend
+    networks:
+      - custiv-network
+
+volumes:
+  mongodb_data:
+
+networks:
+  custiv-network:
+    driver: bridge

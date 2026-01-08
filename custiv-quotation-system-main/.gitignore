@@ -1,0 +1,54 @@
+# Node modules
+node_modules/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment variables
+.env
+.env.*
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# VSCode settings
+.vscode/
+
+# Build output
+dist/
+build/
+
+# TypeScript
+*.tsbuildinfo
+
+# Coverage reports
+coverage/
+
+# Optional npm cache
+.npm
+
+# MongoDB dump files (if any)
+dump/
+
+# Local dev files
+*.local
+*.log
+
+# Next.js or React cache
+.next/
+out/
+.cache/
+
+# Firebase/Firestore emulators (if used)
+firebase-debug.log
+
+# Lint cache
+.eslintcache
+
+# PM2 logs (if you're using it for process management)
+pids/
+logs/
